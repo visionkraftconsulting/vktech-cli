@@ -231,3 +231,17 @@ Exports: `ask`, `askAll`, `availableProviders`, `resolveProvider`, `PROVIDERS`, 
 ## License
 
 [MIT](./LICENSE) © Kwasi Kabiro · [vktech.ai](https://vktech.ai)
+
+## Co-workers for Claude (MCP)
+
+`src/mcp.js` is a dependency-free stdio MCP server that lets Claude Code, Claude Desktop and
+Cowork consult ChatGPT and Grok. Tools: `ask_chatgpt`, `ask_grok`, `ask_coworkers` (both in
+parallel). Each question carries your CLAUDE.md / AGENTS.md files and memory index (redacted);
+pass `share_context: false` to send the question alone.
+
+```sh
+claude mcp add -s user coworkers -- node /path/to/vktech-cli/src/mcp.js
+```
+
+Set `OPENAI_BACKEND=codex` to answer ChatGPT questions through the `codex` CLI (your ChatGPT
+plan) instead of the OpenAI API. Grok uses the `grok` CLI unless `XAI_BACKEND=api`.
