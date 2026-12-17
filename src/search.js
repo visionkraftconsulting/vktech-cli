@@ -1,16 +1,19 @@
 // vktech search — web search for the local/self-hosted Ollama.
 //
 // Backends:
-//   * SearXNG (default): self-hosted (LAN-first, tailnet fallback) — many results,
-//     multi-engine, deep page fetch, no rate limits.
+//   * SearXNG (default): self-hosted on the vk-core droplet (tailnet), the Dell's
+//     replacement since 2026-12-17 — many results, multi-engine, deep page fetch,
+//     no rate limits. ⚠️ As of 2026-12-17 SearXNG on vk-core listens on
+//     127.0.0.1:8888 only: the tailnet default below does not answer until a
+//     tailnet listener is added there (until then set SEARXNG_URL, e.g. to an
+//     ssh tunnel: ssh -N -L 8888:127.0.0.1:8888 vk-core -> http://127.0.0.1:8888).
 //   * Ollama native web_search API (opts.native): Ollama cloud (needs OLLAMA_API_KEY).
 //
 // Returns { answer, results, backend, model } (answer null when opts.raw).
 
 const SEARXNG_ENDPOINTS = [
   process.env.SEARXNG_URL,             // explicit override wins
-  "http://192.168.0.106:8888",         // Dell LAN
-  "http://100.84.124.110:8888",        // Dell tailnet fallback
+  "http://100.114.163.83:8888",        // vk-core tailnet (was the Dell 192.168.0.106 / 100.84.124.110)
 ].filter(Boolean);
 
 // Ollama lives on the rtx5090 GPU box (tailnet), not on the Mac — so default
